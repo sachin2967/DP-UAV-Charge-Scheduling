@@ -184,7 +184,7 @@ namespace PhysicsHelpers {
     }
     
     inline double getResidualLoad(const ProblemInstance& instance, int k) {
-        if (k < 0 || k >= instance.payload_suffix_sum.size()) return 0.0;
+        if (k < 0 || k >= static_cast<int>(instance.payload_suffix_sum.size())) return 0.0;
         return instance.payload_suffix_sum[k];
     }
 }
@@ -442,6 +442,8 @@ namespace Validator {
             return cache;
         };
         
+        (void)check_triviality;
+        (void)build_cache;
         // (All other validation checks remain the same)
         // ...
         return {true, "OK"};
