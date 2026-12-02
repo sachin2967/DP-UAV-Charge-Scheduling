@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compiler version
+        run: g++ --version
+
+      - name: Build and run DP correctness tests
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror tests/test_dp_core.cpp -o test_dp_core
+          ./test_dp_core
+
+      - name: Running example reproduces the archived headline result
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror running_example.cpp -o run_example
+          ./run_example > running_example.log
+          grep -F "Total Energy Cost: 59752525.98 Joules" running_example.log
+          grep -F "Total Energy Cost: 16597.92 Wh" running_example.log
+
+      - name: Build all experiment drivers
+        run: |
+          for src in experiments/exp_*.cpp; do
+            g++ -std=c++17 -O3 -Wall -Wextra -Werror "$src" -o "$(basename "$src" .cpp)"
+          done
+
+      - name: Experiment smoke run (Fig. 4b driver, 1 instance per configuration)
+        env:
+          DPUAV_SEED: "2025"
+        run: |
+          g++ -std=c++17 -O3 -DDPUAV_NUM_ITERATIONS=1 experiments/exp_fig4b_payload.cpp -o exp_smoke
+          ./exp_smoke
+          test -s results/exp_payload_mean_vs_chargers.csv
+          cat results/exp_payload_mean_vs_chargers.csv

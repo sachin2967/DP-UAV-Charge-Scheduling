@@ -1,10 +1,17 @@
-# Python
-*.pyc
-__pycache__/
+# Build outputs
+*.o
+*.obj
+*.exe
+*.out
+build/
+bin/
+run_example
+exp_fig*
+!experiments/exp_fig*.cpp
+test_dp_core
 
-# Virtual environments
-venv/
-env/
+# Raw experiment outputs (the archived figure data lives in results/data_fig*.csv)
+results/exp_*.csv
 
 # IDE files
 .vscode/
@@ -16,13 +23,3 @@ Thumbs.db
 
 # Logs and temp files
 *.bak
-
-# Jupyter Notebooks checkpoints
-.ipynb_checkpoints/
-
-# Build files
-*.egg
-dist/
-build/
-evrptw_instances/
-
