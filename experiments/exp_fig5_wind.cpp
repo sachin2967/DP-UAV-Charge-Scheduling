@@ -28,7 +28,7 @@ int main() {
     std::string filename = RESULTS_PREFIX + "wind_mean_vs_area.csv";
     setup_csv(filename, "area_size_m,wind_speed_mean,avg_energy_joules,success_rate");
     
-    std::mt19937 seed_rng(std::chrono::system_clock::now().time_since_epoch().count());
+    std::mt19937 seed_rng = make_seed_rng();
 
     // 3. OUTER LOOP: Iterate over area sizes
     for (double area_size : area_sizes_m) {

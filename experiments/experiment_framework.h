@@ -30,7 +30,12 @@
 #include "../algo/uav_solver_recursive.h"
 
 // --- 🔬 EXPERIMENT CONFIGURATION ---
-const int NUM_ITERATIONS = 300; 
+// Number of random instances averaged per configuration (300 in the manuscript).
+// Override at compile time for quick smoke runs, e.g. -DDPUAV_NUM_ITERATIONS=5.
+#ifndef DPUAV_NUM_ITERATIONS
+#define DPUAV_NUM_ITERATIONS 300
+#endif
+const int NUM_ITERATIONS = DPUAV_NUM_ITERATIONS;
 const std::string RESULTS_DIR = "results/";
 const std::string RESULTS_PREFIX = "exp_";
 
@@ -43,6 +48,20 @@ const int BASE_DECISION_LEVELS = 20;
 const double GLOBAL_MAX_CHARGE = 3970.0; // Wh (From your getHeavyUAVParams())
 const double GLOBAL_MAX_TIME_HORIZON = 30000.0; // 8.33 hours
 
+
+// --- HELPER: seed for the per-experiment instance generator ---
+// By default the seed is taken from the clock (as for the manuscript runs), so
+// repeated runs draw different instances. Set the environment variable DPUAV_SEED
+// to an unsigned integer to make a run repeatable. The seed in use is printed.
+inline std::mt19937 make_seed_rng() {
+    unsigned long long seed = static_cast<unsigned long long>(
+        std::chrono::system_clock::now().time_since_epoch().count());
+    if (const char* env = std::getenv("DPUAV_SEED")) {
+        seed = std::strtoull(env, nullptr, 10);
+    }
+    std::cout << "Instance seed: " << seed << " (set DPUAV_SEED to repeat)" << std::endl;
+    return std::mt19937(static_cast<std::mt19937::result_type>(seed));
+}
 
 // --- (MODIFIED) HELPER: Result Struct ---
 struct RunResult {

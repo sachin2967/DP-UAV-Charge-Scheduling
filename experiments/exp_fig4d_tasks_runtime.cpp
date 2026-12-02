@@ -17,7 +17,7 @@ int main() {
     std::string filename = RESULTS_PREFIX + "1a_tasks_vs_chargers_runtime_hybrid.csv";
     setup_csv(filename, "m_chargers,n_tasks,avg_runtime_sec,success_rate,num_stable_samples,total_runs");
     
-    std::mt19937 seed_rng(std::chrono::system_clock::now().time_since_epoch().count());
+    std::mt19937 seed_rng = make_seed_rng();
     
     // --- HYBRID METHOD PARAMETERS ---
     

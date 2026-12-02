@@ -27,7 +27,7 @@ int main() {
     std::string filename = RESULTS_PREFIX + "payload_mean_vs_chargers.csv";
     setup_csv(filename, "m_chargers,payload_mean,avg_energy_joules,success_rate");
     
-    std::mt19937 seed_rng(std::chrono::system_clock::now().time_since_epoch().count());
+    std::mt19937 seed_rng = make_seed_rng();
 
     // 3. OUTER LOOP: Iterate over number of chargers
     for (int num_chargers : m_chargers_range) {

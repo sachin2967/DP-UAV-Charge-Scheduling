@@ -14,7 +14,7 @@ int main() {
     base_config.n_tasks = 20; 
     base_config.m_chargers = 5;
     
-    std::mt19937 seed_rng(std::chrono::system_clock::now().time_since_epoch().count());
+    std::mt19937 seed_rng = make_seed_rng();
 
     // --- 1.5. Generate a fixed set of instances (THE FIX) ---
     // This implements "Common Random Numbers" (CRN).

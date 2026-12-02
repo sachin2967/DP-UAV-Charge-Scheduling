@@ -12,7 +12,7 @@ int main() {
     // Add the new parameter to the header
     setup_csv(filename, "m_chargers,n_tasks,avg_energy_joules,success_rate");
     
-    std::mt19937 seed_rng(std::chrono::system_clock::now().time_since_epoch().count());
+    std::mt19937 seed_rng = make_seed_rng();
 
     // 3. OUTER LOOP: Iterate over the new parameter
     for (int m_chargers : m_chargers_range) {
